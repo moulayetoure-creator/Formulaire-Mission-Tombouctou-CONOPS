@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire de Mission - Tombouctou & Taoudéni</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c5aa0, #1e3a8a);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .form-container {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .section-header h2 {
+            color: #2c5aa0;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-header h2::before {
+            content: "📋";
+            margin-right: 10px;
+        }
+
+        .section-content {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #2c5aa0;
+            box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .radio-item input[type="radio"] {
+            width: auto;
+            margin: 0;
+        }
+
+        .conditional-field {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 4px solid #2c5aa0;
+        }
+
+        .validation-section {
+            background: #e8f4fd;
+            border: 2px solid #2c5aa0;
+            border-radius: 8px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .validation-section h3 {
+            color: #2c5aa0;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            min-width: 200px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2c5aa0, #1e3a8a);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1e3a8a, #1e40af);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(44, 90, 160, 0.3);
+        }
+
+        .btn-reset {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            color: white;
+            border: 2px solid #dc3545;
+        }
+
+        .btn-reset:hover {
+            background: linear-gradient(135deg, #c82333, #bd2130);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+        }
+
+        .required {
+            color: #dc3545;
+        }
+
+        .info-box {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .info-box strong {
+            color: #856404;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .checkbox-group, .radio-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌍 Formulaire de Mission de Terrain</h1>
+            <p>Région de Tombouctou & Taoudéni - Nations Unies</p>
+        </div>
+
+        <div class="form-container">
+            <form id="missionForm">
+                <!-- Section 1: Informations Générales -->
+                <div class="section">
+                    <div class="section-header">
+                        <h2>Informations Générales</h2>
+                    </div>
+                    <div class="section-content">
+                        <div class="form-group">
+                            <label for="mission-title">Titre de la Mission <span class="required">*</span></label>
+                            <input type="text" id="mission-title" name="mission-title" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="mission-type">Type de Mission</label>
+                                <select id="mission-type" name="mission-type">
+                                    <option value="">Sélectionner...</option>
+                                    <option value="evaluation">Évaluation</option>
+                                    <option value="monitoring">Suivi/Monitoring</option>
+                                    <option value="distribution">Distribution</option>
+                                    <option value="coordination">Coordination</option>
+                                    <option value="assessment">Assessment</option>
+                                    <option value="autre">Autre</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Mission Conjointe?</label>
+                                <div class="radio-group">
+                                    <div class="radio-item">
+                                        <input type="radio" id="joint-yes" name="joint-mission" value="oui">
+                                        <label for="joint-yes">Oui</label>
+                                    </div>
+                                    <div class="radio-item">
+                                        <input type="radio" id="joint-no" name="joint-mission" value="non">
+                                        <label for="joint-no">Non</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="departure-datetime">Date et heure de départ <span class="required">*</span></label>
+                                <input type="datetime-local" id="departure-datetime" name="departure-datetime" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="return-datetime">Date et heure de retour <span class="required">*</span></label>
+                                <input type="datetime-local" id="return-datetime" name="return-datetime" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="destination">Destination(s) <span class="required">*</span></label>
+                            <select id="destination" name="destination" required>
+                                <option value="">Sélectionner une commune...</option>
+                                
+                                <optgroup label="-- Région de Tombouctou --">
+                                    <optgroup label="Cercle de Tombouctou">
+                                        <option value="Alafia">Alafia</option>
+                                        <option value="Ber">Ber</option>
+                                        <option value="Bourem Inaly">Bourem Inaly</option>
+                                        <option value="Lafia">Lafia</option>
+                                        <option value="Salam">Salam</option>
+                                        <option value="Tombouctou">Tombouctou</option>
+                                    </optgroup>
+                                    
+                                    <optgroup label="Cercle de Niafunké">
+                                        <option value="Banikane Narhawa">Banikane Narhawa</option>
+                                        <option value="Dianke">Dianke</option>
+                                        <option value="Fittouga">Fittouga</option>
+                                        <option value="Koumaira">Koumaira</option>
+                                        <option value="Lere">Lere</option>
+                                        <option value="Ngorkou">Ngorkou</option>
+                                        <option value="Souboundou">Souboundou</option>
+                                        <option value="Soumpi">Soumpi</option>
+                                    </optgroup>
+                                    
+                                    <optgroup label="Cercle de Diré">
+                                        <option value="Arham">Arham</option>
+                                        <option value="Binga">Binga</option>
+                                        <option value="Bourem Sidi Amar">Bourem Sidi Amar</option>
+                                        <option value="Dangha">Dangha</option>
+                                        <option value="Dire">Dire</option>
+                                        <option value="Garbakoira">Garbakoira</option>
+                                        <option value="Haibongo">Haibongo</option>
+                                        <option value="Kirchamba">Kirchamba</option>
+                                        <option value="Kondi">Kondi</option>
+                                        <option value="Sareyamou">Sareyamou</option>
+                                        <option value="Tienkour">Tienkour</option>
+                                        <option value="Tindirma">Tindirma</option>
+                                        <option value="Tinguereguif">Tinguereguif</option>
+                                    </optgroup>
+                                    
+                                    <optgroup label="Cercle de Goundam">
+                                        <option value="Adarmalane">Adarmalane</option>
+                                        <option value="Alzounoub">Alzounoub</option>
+                                        <option value="Bintagoungou">Bintagoungou</option>
+                                        <option value="Doueikire">Doueikire</option>
+                                        <option value="Doukouria">Doukouria</option>
+                                        <option value="Essakane">Essakane</option>
+                                        <option value="Gargando">Gargando</option>
+                                        <option value="Goundam Commune">Goundam Commune</option>
+                                        <option value="Issa Bery">Issa Bery</option>
+                                        <option value="Kaneye">Kaneye</option>
+                                        <option value="Mbouna">Mbouna</option>
+                                        <option value="Razelma">Razelma</option>
+                                        <option value="Tele">Tele</option>
+                                        <option value="Tilemsi">Tilemsi</option>
+                                        <option value="Tin Aicha">Tin Aicha</option>
+                                        <option value="Tonka">Tonka</option>
+                                    </optgroup>
+                                    
+                                    <optgroup label="Cercle de Gourma-Rharous">
+                                        <option value="Bambara Maoude">Bambara Maoude</option>
+                                        <option value="Banicane">Banicane</option>
+                                        <option value="Gossi">Gossi</option>
+                                        <option value="Hamzakona">Hamzakona</option>
+                                        <option value="Haribomo">Haribomo</option>
+                                        <option value="Inadiatafane">Inadiatafane</option>
+                                        <option value="Ouinerdèn">Ouinerdèn</option>
+                                        <option value="Rharous">Rharous</option>
+                                        <option value="Serere">Serere</option>
+                                    </optgroup>
+                                </optgroup>
+                                
+                                <optgroup label="-- Région de Taoudéni --">
+                                    <optgroup label="Cercle de Taoudéni">
+                                        <option value="Achouratt">Achouratt</option>
+                                        <option value="Al-Ourche">Al-Ourche</option>
+                                        <option value="Boujbeha">Boujbeha</option>
+                                        <option value="Foum Elba">Foum Elba</option>
+                                        <option value="Taoudéni">Taoudéni (Commune urbaine)</option>
+                                    </optgroup>
+                                    
+                                    <optgroup label="Cercle de Araouane">
+                                        <option value="Araouane">Araouane</option>
+                                        <option value="Bou Djebeha">Bou Djebeha</option>
+                                        <option value="Harib">Harib</option>
+                                        <option value="Ksar El Barka">Ksar El Barka</option>
+                                        <option value="Tabaqat">Tabaqat</option>
+                                    </optgroup>
+                                    
+                                    <optgroup label="Cercle de Boudja Béha">
+                                        <option value="Boudja Béha">Boudja Béha</option>
+                                        <option value="Elbarka">Elbarka</option>
+                                        <option value="Tafadek">Tafadek</option>
+                                        <option value="Taghrout">Taghrout</option>
+                                        <option value="Tindjilène">Tindjilène</option>
+                                    </optgroup>
+                                    
+                                    <optgroup label="Cercle de Foum Elba">
+                                        <option value="Foum Elba (Cercle)">Foum Elba</option>
+                                        <option value="El Médah">El Médah</option>
+                                        <option value="Tin Alkoum">Tin Alkoum</option>
+                                        <option value="Tachrak">Tachrak</option>
+                                        <option value="Tabrichat">Tabrichat</option>
+                                    </optgroup>
+                                    
+                                    <optgroup label="Cercle de Boujbeha">
+                                        <option value="Boujbeha (Cercle)">Boujbeha</option>
+                                        <option value="Tabaqat (Boujbeha)">Tabaqat</option>
+                                        <option value="El Khoui">El Khoui</option>
+                                        <option value="In-Zikou">In-Zikou</option>
+                                        <option value="Ezzoua">Ezzoua</option>
+                                    </optgroup>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mission-objective">Objectif de la Mission <span class="required">*</span></label>
+                            <textarea id="mission-objective" name="mission-objective" placeholder="Décrire l'objectif principal de la mission..." required></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Équipe de Mission -->
+                <div class="section">
+                    <div class="section-header">
+                        <h2>Équipe de Mission</h2>
+                    </div>
+                    <div class="section-content">
+                        <div class="form-group">
+                            <label for="team-leader">Chef de Mission <span class="required">*</span></label>
+                            <input type="text" id="team-leader" name="team-leader" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Agences Participantes <span class="required">*</span></label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="unhcr" name="agencies" value="UNHCR">
+                                    <label for="unhcr">UNHCR</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="wfp" name="agencies" value="WFP">
+                                    <label for="wfp">WFP</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="unicef" name="agencies" value="UNICEF">
+                                    <label for="unicef">UNICEF</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="undp" name="agencies" value="UNDP">
+                                    <label for="undp">UNDP</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="who" name="agencies" value="WHO">
+                                    <label for="who">WHO/OMS</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="fao" name="agencies" value="FAO">
+                                    <label for="fao">FAO</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="undss" name="agencies" value="UNDSS">
+                                    <label for="undss">UNDSS</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="ocha" name="agencies" value="OCHA">
+                                    <label for="ocha">OCHA</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="team-members">Membres de l'Équipe</label>
+                            <textarea id="team-members" name="team-members" placeholder="Nom, Prénom - Agence - Fonction&#10;Ex: Dupont, Jean - UNHCR - Protection Officer"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Logistique -->
+                <div class="section">
+                    <div class="section-header">
+                        <h2>Logistique</h2>
+                    </div>
+                    <div class="section-content">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="transport-mode">Mode de Transport</label>
+                                <select id="transport-mode" name="transport-mode">
+                                    <option value="">Sélectionner...</option>
+                                    <option value="vehicule-terrestre">Véhicule Terrestre</option>
+                                    <option value="bateau">Bateau</option>
+                                    <option value="helicoptere">Hélicoptère</option>
+                                    <option value="mixte">Mixte</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="vehicle-number">Numéro de Véhicule/Immatriculation</label>
+                                <input type="text" id="vehicle-number" name="vehicle-number">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="accommodation">Hébergement</label>
+                            <select id="accommodation" name="accommodation">
+                                <option value="">Sélectionner...</option>
+                                <option value="guesthouse">Guesthouse UN</option>
+                                <option value="hotel">Hôtel</option>
+                                <option value="camping">Camping</option>
+                                <option value="famille-hote">Famille d'accueil</option>
+                                <option value="aller-retour">Aller-retour (pas d'hébergement)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="communication">Moyens de Communication</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="radio-vhf" name="communication" value="radio-vhf">
+                                    <label for="radio-vhf">Radio VHF</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="satellite-phone" name="communication" value="satellite-phone">
+                                    <label for="satellite-phone">Téléphone Satellite ou GARMIN</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="gsm" name="communication" value="gsm">
+                                    <label for="gsm">GSM/Mobile</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="whatsapp" name="communication" value="whatsapp">
+                                    <label for="whatsapp">WhatsApp</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Traversées de Rivières -->
+                <div class="section">
+                    <div class="section-header">
+                        <h2>Traversées de Rivières</h2>
+                    </div>
+                    <div class="section-content">
+                        <div class="form-group">
+                            <label>La mission implique-t-elle des traversées de rivières?</label>
+                            <div class="radio-group">
+                                <div class="radio-item">
+                                    <input type="radio" id="river-yes" name="river-crossing" value="oui" onchange="toggleLifeJackets()">
+                                    <label for="river-yes">Oui</label>
+                                </div>
+                                <div class="radio-item">
+                                    <input type="radio" id="river-no" name="river-crossing" value="non" onchange="toggleLifeJackets()">
+                                    <label for="river-no">Non</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="life-jackets-section" class="conditional-field" style="display: none;">
+                            <div class="info-box">
+                                <strong>⚠️ IMPORTANT:</strong> Les gilets de sauvetage sont OBLIGATOIRES pour toutes les traversées de rivières.
+                            </div>
+                            <div class="form-group">
+                                <label>Le personnel est-il équipé de gilets de sauvetage?</label>
+                                <div class="radio-group">
+                                    <div class="radio-item">
+                                        <input type="radio" id="lifejackets-yes" name="life-jackets" value="oui">
+                                        <label for="lifejackets-yes">Oui</label>
+                                    </div>
+                                    <div class="radio-item">
+                                        <input type="radio" id="lifejackets-no" name="life-jackets" value="non">
+                                        <label for="lifejackets-no">Non</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 5: Planification et Itinéraire -->
+                <div class="section">
+                    <div class="section-header">
+                        <h2>Planification et Itinéraire</h2>
+                    </div>
+                    <div class="section-content">
+                        <div class="form-group">
+                            <label for="detailed-itinerary">Itinéraire Détaillé <span class="required">*</span></label>
+                            <textarea id="detailed-itinerary" name="detailed-itinerary" placeholder="Décrire l'itinéraire complet avec les points de passage, horaires prévus..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="checkpoints">Points de Contrôle/Checkpoints</label>
+                            <textarea id="checkpoints" name="checkpoints" placeholder="Lister les checkpoints prévus sur l'itinéraire..."></textarea>
+                        </div>
+
+                        <div class="info-box">
+                            <strong>Stratégies d'Accès Pré-remplies (SOP):</strong><br>
+                            • Coordination préalable avec les autorités locales<br>
+                            • Notification aux groupes armés présents dans la zone<br>
+                            • Respect des procédures de sécurité UNDSS<br>
+                            • Communication régulière avec la base
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 6: Activités Prévues -->
+                <div class="section">
+                    <div class="section-header">
+                        <h2>Activités Prévues</h2>
+                    </div>
+                    <div class="section-content">
+                        <div class="form-group">
+                            <label for="planned-activities">Activités Détaillées <span class="required">*</span></label>
+                            <textarea id="planned-activities" name="planned-activities" placeholder="Décrire en détail les activités prévues pendant la mission..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="meetings-planned">Réunions Prévues</label>
+                            <textarea id="meetings-planned" name="meetings-planned" placeholder="Lister les réunions prévues avec les autorités, partenaires, communautés..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="key-contacts">Contacts Clés</label>
+                            <textarea id="key-contacts" name="key-contacts" placeholder="Préfet: [Nom] - Tel: [Numéro]&#10;Maire: [Nom] - Tel: [Numéro]&#10;Chef Traditionnel: [Nom] - Tel: [Numéro]&#10;Partenaires ONG: [Noms et contacts]"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 7: Sécurité -->
+                <div class="section">
+                    <div class="section-header">
+                        <h2>Sécurité</h2>
+                    </div>
+                    <div class="section-content">
+                        <div class="form-group">
+                            <label for="security-level">Niveau de Sécurité de la Zone</label>
+                            <select id="security-level" name="security-level">
+                                <option value="">Sélectionner...</option>
+                                <option value="minimal">Minimal</option>
+                                <option value="low">Faible</option>
+                                <option value="medium">Moyen</option>
+                                <option value="high">Élevé</option>
+                                <option value="critical">Critique</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="security-measures">Mesures de Sécurité Spécifiques</label>
+                            <textarea id="security-measures" name="security-measures" placeholder="Décrire les mesures de sécurité spécifiques à prendre..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="emergency-contacts">Contacts d'Urgence</label>
+                            <textarea id="emergency-contacts" name="emergency-contacts" placeholder="UNDSS: [Contact]&#10;Police/Gendarmerie: [Contact]&#10;Services Médicaux: [Contact]"></textarea>
+                        </div>
+
+                        <div class="info-box">
+                            <strong>Standards SOP Sécurité:</strong><br>
+                            • Briefing sécurité obligatoire avant départ<br>
+                            • Check-in toutes les 60 minutes maximum<br>
+                            • Équipement de sécurité complet<br>
+                            • Plan d'évacuation d'urgence défini
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section de Validation -->
+                <div class="validation-section">
+                    <h3>🔐 Validation du Formulaire</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="submitted-by">Formulaire soumis par (Nom et prénom) <span class="required">*</span></label>
+                            <input type="text" id="submitted-by" name="submitted-by" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="submission-date">Date de soumission</label>
+                            <input type="date" id="submission-date" name="submission-date">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="verified-by">Vérifié par UNDSS (Nom du FSCO ou FSA)</label>
+                            <input type="text" id="verified-by" name="verified-by">
+                        </div>
+                        <div class="form-group">
+                            <label for="verification-date">Date de vérification</label>
+                            <input type="date" id="verification-date" name="verification-date">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="approved-by">Approuvé par le CRS/CRS.ai (nom et prénom)</label>
+                            <input type="text" id="approved-by" name="approved-by">
+                        </div>
+                        <div class="form-group">
+                            <label for="approval-date">Date d'approbation</label>
+                            <input type="date" id="approval-date" name="approval-date">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Boutons d'action -->
+                <div class="button-group">
+                    <button type="button" class="btn btn-reset" onclick="resetForm()">
+                        🔄 RÉINITIALISER LE FORMULAIRE
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        📤 SOUMETTRE LA MISSION
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Fonction pour afficher/masquer la section gilets de sauvetage
+        function toggleLifeJackets() {
+            const riverCrossing = document.querySelector('input[name="river-crossing"]:checked');
+            const lifeJacketsSection = document.getElementById('life-jackets-section');
+            
+            if (riverCrossing && riverCrossing.value === 'oui') {
+                lifeJacketsSection.style.display = 'block';
+            } else {
+                lifeJacketsSection.style.display = 'none';
+                // Réinitialiser les champs de gilets de sauvetage
+                document.querySelectorAll('input[name="life-jackets"]').forEach(radio => {
+                    radio.checked = false;
+                });
+            }
+        }
+
+        // Fonction pour réinitialiser le formulaire
+        function resetForm() {
+            if (confirm('⚠️ ATTENTION ⚠️\n\nÊtes-vous sûr de vouloir réinitialiser tout le formulaire ?\n\nToutes les données saisies seront définitivement perdues !')) {
+                document.getElementById('missionForm').reset();
+                
+                // Masquer la section gilets de sauvetage
+                document.getElementById('life-jackets-section').style.display = 'none';
+                
+                // Remettre la date de soumission à aujourd'hui
+                document.getElementById('submission-date').value = new Date().toISOString().split('T')[0];
+                
+                alert('✅ FORMULAIRE RÉINITIALISÉ\n\nLe formulaire a été réinitialisé avec succès.\nVous pouvez maintenant saisir de nouvelles données.');
+                
+                // Faire défiler vers le haut du formulaire
+                document.querySelector('.header').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Gestion de la soumission du formulaire
+        document.getElementById('missionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Vérifier que les champs obligatoires sont remplis
+            const requiredFields = document.querySelectorAll('input[required], textarea[required], select[required]');
+            let allValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.style.borderColor = '#dc3545';
+                    allValid = false;
+                } else {
+                    field.style.borderColor = '#e0e0e0';
+                }
+            });
+            
+            // Vérifier qu'au moins une agence est sélectionnée
+            const agencies = document.querySelectorAll('input[name="agencies"]:checked');
+            if (agencies.length === 0) {
+                alert('❌ ERREUR DE VALIDATION\n\nVeuillez sélectionner au moins une agence participante.');
+                allValid = false;
+            }
+            
+            if (allValid) {
+                alert('✅ FORMULAIRE SOUMIS AVEC SUCCÈS !\n\nLes données de la mission ont été enregistrées et transmises pour validation.');
+            } else {
+                alert('❌ ERREUR DE VALIDATION\n\nVeuillez remplir tous les champs obligatoires marqués d\'un astérisque (*).');
+            }
+        });
+
+        // Initialiser la date de soumission à aujourd'hui
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('submission-date').value = new Date().toISOString().split('T')[0];
+        });
+
+        // Validation en temps réel des dates
+        document.getElementById('departure-datetime').addEventListener('change', function() {
+            const departureDate = new Date(this.value);
+            const returnDateInput = document.getElementById('return-datetime');
+            
+            if (returnDateInput.value) {
+                const returnDate = new Date(returnDateInput.value);
+                if (returnDate <= departureDate) {
+                    alert('⚠️ ERREUR DE DATE\n\nLa date de retour doit être postérieure à la date de départ.');
+                    returnDateInput.value = '';
+                }
+            }
+        });
+
+        document.getElementById('return-datetime').addEventListener('change', function() {
+            const returnDate = new Date(this.value);
+            const departureDate = new Date(document.getElementById('departure-datetime').value);
+            
+            if (departureDate && returnDate <= departureDate) {
+                alert('⚠️ ERREUR DE DATE\n\nLa date de retour doit être postérieure à la date de départ.');
+                this.value = '';
+            }
+        });
+    </script>
+</body>
+</html>
